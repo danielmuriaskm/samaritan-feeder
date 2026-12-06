@@ -4,6 +4,8 @@ primary_region = "lhr"  # London — co-located with samaritan-server (lhr) + EU
 [build]
 
 [env]
+  PQ_CALLBACK_MODE = "enforce"
+  PQ_CALLBACK_EGRESS = "1"
   PORT = "3001"
 
 [http_service]
