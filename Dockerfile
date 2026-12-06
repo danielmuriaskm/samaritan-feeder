@@ -23,4 +23,5 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/migrations ./migrations
 COPY --from=builder /app/web/dist ./web/dist
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+COPY private-transport.mjs ./
+CMD ["node", "private-transport.mjs"]

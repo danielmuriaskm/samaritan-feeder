@@ -254,7 +254,7 @@ const port = parseInt(config.PORT, 10);
 // The previous hand-rolled server did `res.end(await response.text())`, which
 // buffers the entire body and therefore can NEVER flush an open event stream
 // (that's why the Live tab showed "disconnected").
-const server = serve({ fetch: app.fetch, port }, () => {
+const server = serve({ fetch: app.fetch, port, hostname: process.env.FEEDER_HTTP_BIND }, () => {
   console.log(`[feeder] Server listening on port ${port}`);
 });
 

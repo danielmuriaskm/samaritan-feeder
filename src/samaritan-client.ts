@@ -1,5 +1,7 @@
 import { config } from './config.js';
 
+const callbackBase = process.env.SAMARITAN_CALLBACK_URL || config.SAMARITAN_BASE_URL;
+
 /**
  * Push an intelligence alert to Samaritan for proactive delivery
  * (e.g. Telegram DM via the bot's internal endpoint).
@@ -12,7 +14,7 @@ export async function pushAlertToSamaritan(opts: {
   mediaUrls?: string[];
 }): Promise<{ ok: boolean; error?: string }> {
   try {
-    const res = await fetch(`${config.SAMARITAN_BASE_URL}/internal/sendMessage`, {
+    const res = await fetch(`${callbackBase}/internal/sendMessage`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -69,7 +71,7 @@ export async function callSamaritanLLM(opts: {
   max_tokens: number;
 }): Promise<LLMResponse | null> {
   try {
-    const res = await fetch(`${config.SAMARITAN_BASE_URL}/internal/ai/chat`, {
+    const res = await fetch(`${callbackBase}/internal/ai/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -104,7 +106,7 @@ export async function callSamaritanEmbedding(opts: {
   input: string;
 }): Promise<EmbeddingResponse | null> {
   try {
-    const res = await fetch(`${config.SAMARITAN_BASE_URL}/internal/ai/embeddings`, {
+    const res = await fetch(`${callbackBase}/internal/ai/embeddings`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
